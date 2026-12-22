@@ -1,0 +1,61 @@
+generator client {
+    provider = "prisma-client"
+    output = "../src/generated/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+model User {
+    id Int @id @default(autoincrement())
+    googleSub String @unique
+    email String
+    name String
+    createdAt DateTime @default(now()) @db.Timestamptz //UTC time
+
+    players Player[]
+    games Game[]
+}
+
+model Player {
+    id Int @id @default(autoincrement())
+    name String
+    createdAt DateTime @default(now()) @db.Timestamptz
+
+    ownerId Int //good practice to name (tableName)_Id
+    owner User @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+    
+    gamePlayers GamePlayer[]
+    @@unique([ownerId, name])
+}
+
+model Game {
+    id Int @id @default(autoincrement())
+    turfName String
+    playedAt DateTime @db.Timestamptz
+    feePerPlayer Int
+    createdAt DateTime @default(now()) @db.Timestamptz
+
+    ownerId Int
+    owner User @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+
+    gamePlayers GamePlayer[]
+    @@index([ownerId])
+}
+
+model GamePlayer {
+    id Int @id @default(autoincrement())
+    paidAt DateTime? @db.Timestamptz
+    createdAt DateTime @default(now()) @db.Timestamptz
+
+    playerId Int
+    player Player @relation(fields: [playerId], references: [id], onDelete: Restrict)
+
+    gameId Int
+    game Game @relation(fields: [gameId], references: [id], onDelete: Restrict)
+
+    @@unique([gameId, playerId])
+    @@index([playerId])
+}
+
