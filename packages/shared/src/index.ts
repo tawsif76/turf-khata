@@ -1,1 +1,1 @@
-export const APP_NAME:string = 'Turf khata';
+export * from './player.js';
