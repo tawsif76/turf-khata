@@ -26,8 +26,6 @@ for (const name of names) {
   players.push(player);
 }
 
-
-
 const games = [
   { turfName: 'Kings Arena', playedAt: new Date('2026-12-18'), feePerPlayer: 250 },
   { turfName: 'Banani Turf', playedAt: new Date('2026-12-11'), feePerPlayer: 200 },
