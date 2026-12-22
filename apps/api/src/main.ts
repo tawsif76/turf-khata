@@ -8,4 +8,5 @@ const app = await NestFactory.create(AppModule, {bufferLogs: true});
 app.useLogger(app.get(Logger));
 app.enableShutdownHooks();
 app.useGlobalPipes(new StandardSchemaValidationPipe());
+app.enableCors({ origin: 'http://localhost:3000' });
 await app.listen(process.env.PORT ?? 3001);

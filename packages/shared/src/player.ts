@@ -5,3 +5,8 @@ export const createPlayerSchema = z.object({
 });
 
 export type CreatePlayerInput = z.infer<typeof createPlayerSchema>;
+
+export type Player = {
+  id: number;
+  name: string;
+};
