@@ -16,6 +16,7 @@ model User {
 
     players Player[]
     games Game[]
+    refreshTokens RefreshToken[]
 }
 
 model Player {
@@ -59,3 +60,13 @@ model GamePlayer {
     @@index([playerId])
 }
 
+model RefreshToken {
+    id Int @id @default(autoincrement())
+    tokenHash String @unique
+    expiresAt DateTime @db.Timestamptz
+    createdAt DateTime @default(now()) @db.Timestamptz
+
+    userId Int
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+    @@index([userId])
+}

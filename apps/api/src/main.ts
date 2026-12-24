@@ -1,12 +1,14 @@
 import { StandardSchemaValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import 'dotenv/config';
+import cookieParser from 'cookie-parser';
 import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module.js';
+import { env } from './env.js';
 
-const app = await NestFactory.create(AppModule, {bufferLogs: true});
+const app = await NestFactory.create(AppModule, { bufferLogs: true });
 app.useLogger(app.get(Logger));
 app.enableShutdownHooks();
+app.use(cookieParser());
 app.useGlobalPipes(new StandardSchemaValidationPipe());
-app.enableCors({ origin: 'http://localhost:3000' });
-await app.listen(process.env.PORT ?? 3001);
+app.enableCors({ origin: env.WEB_URL, credentials: true });
+await app.listen(env.PORT);

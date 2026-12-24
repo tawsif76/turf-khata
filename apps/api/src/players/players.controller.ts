@@ -1,20 +1,23 @@
-import { type CreatePlayerInput, createPlayerSchema } from "@khata/shared";
-import { Body, Controller, Get, Post } from "@nestjs/common";
-import { PlayersService } from "./players.service.js";
-
-const TEMP_OWNER_ID = 1;
+import { type CreatePlayerInput, createPlayerSchema } from '@khata/shared';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { AuthGuard, UserId } from '../auth/auth.guard.js';
+import { PlayersService } from './players.service.js';
 
 @Controller('players')
+@UseGuards(AuthGuard)
 export class PlayersController {
-    constructor(private readonly playersService: PlayersService) {}
+  constructor(private readonly playersService: PlayersService) {}
 
-    @Get()
-    findAll() {
-        return this.playersService.findAll(TEMP_OWNER_ID);
-    }
+  @Get()
+  findAll(@UserId() userId: number) {
+    return this.playersService.findAll(userId);
+  }
 
-    @Post()
-    create(@Body({ schema: createPlayerSchema }) body: CreatePlayerInput) {
-    return this.playersService.create(TEMP_OWNER_ID, body);
-    }
-} 
+  @Post()
+  create(
+    @UserId() userId: number,
+    @Body({ schema: createPlayerSchema }) body: CreatePlayerInput,
+  ) {
+    return this.playersService.create(userId, body);
+  }
+}
