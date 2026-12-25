@@ -1,6 +1,6 @@
 'use client';
 
-import { API_URL } from '@/lib/api';
+import { clientFetch } from '@/lib/client-fetch';
 import { createPlayerSchema } from '@khata/shared';
 import { useRouter } from 'next/navigation';
 import { useState, type SubmitEvent } from 'react';
@@ -24,12 +24,16 @@ export function AddPlayerForm() {
 
     setSaving(true);
     try {
-      const res = await fetch(`${API_URL}/players`, {
+      const res = await clientFetch('/players', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(result.data),
       });
-
+      
+      if (res.status === 401) {
+        router.replace('/login');
+        return;
+      }
       if (!res.ok) {
         const body = await res.json();
         setError(String(body.message));
