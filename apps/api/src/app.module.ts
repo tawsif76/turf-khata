@@ -3,6 +3,7 @@ import { LoggerModule } from 'nestjs-pino';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
+import { GamesModule } from './games/games.module.js';
 import { PlayersModule } from './players/players.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 
@@ -20,7 +21,8 @@ import { PrismaModule } from './prisma/prisma.module.js';
     }),
     AuthModule,
     PrismaModule,
-    PlayersModule,
+    GamesModule,
+    PlayersModule,  
   ],
   controllers: [AppController],
   providers: [AppService],
