@@ -3,8 +3,8 @@ import type { User } from '@khata/shared';
 import { SignOutButton } from './sign-out-button';
 import styles from './user-bar.module.css';
 
-export async function UserBar() {
-  const res = await serverFetch('/auth/me');
+export async function UserBar({ currentPage }: { currentPage: string }) {
+  const res = await serverFetch('/auth/me', currentPage);
   const user: User = await res.json();
 
   return (
